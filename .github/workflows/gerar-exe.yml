@@ -1,0 +1,42 @@
+# Testa, gera o EXE portátil e anexa a uma versão que já existe em Releases (pode ser rascunho).
+# Só roda quando alguém manda: aba Actions, Gerar EXE, Run workflow.
+name: Gerar EXE
+
+on:
+  workflow_dispatch:
+    inputs:
+      versao:
+        description: Marca da versão, como v1.1.0
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  gerar:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      VERSAO: ${{ inputs.versao }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/tags/${{ inputs.versao }}
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Testar e gerar
+        shell: cmd
+        working-directory: codigo
+        run: .\montar.bat
+      - name: Anexar e atualizar o SHA-256
+        shell: bash
+        run: |
+          exe=codigo/pronto/CodigosNaTela.exe
+          sha=$(sha256sum "$exe" | cut -d' ' -f1)
+          echo "SHA-256: $sha"
+          gh release upload "$VERSAO" "$exe" --clobber
+          gh release view "$VERSAO" --json body --jq .body | sed -E "s/^(SHA-256.*: `)[0-9a-f]{64}/\1$sha/" > notas.md
+          gh release edit "$VERSAO" --notes-file notas.md
