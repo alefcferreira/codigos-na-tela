@@ -38,5 +38,5 @@ jobs:
           sha=$(sha256sum "$exe" | cut -d' ' -f1)
           echo "SHA-256: $sha"
           gh release upload "$VERSAO" "$exe" --clobber
-          gh release view "$VERSAO" --json body --jq .body | sed -E "s/^(SHA-256.*: `)[0-9a-f]{64}/\1$sha/" > notas.md
+          gh release view "$VERSAO" --json body --jq .body | sed -E 's/^(SHA-256.*)[0-9a-f]{64}/\1'"$sha"'/' > notas.md
           gh release edit "$VERSAO" --notes-file notas.md
