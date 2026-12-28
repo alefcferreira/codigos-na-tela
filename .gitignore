@@ -1,0 +1,7 @@
+CodigosNaTela.exe
+bin/
+obj/
+pronto/
+*.zip
+*.log
+config.json

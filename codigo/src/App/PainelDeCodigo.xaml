@@ -1,0 +1,30 @@
+<Window x:Class="CodigosNaTela.PainelDeCodigo" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Código recebido" Width="380" SizeToContent="Height"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent" ShowInTaskbar="False" ShowActivated="False" Topmost="True" ResizeMode="NoResize"
+        Foreground="#FAF9F5" FontFamily="Segoe UI" FontSize="13.5" UseLayoutRounding="True">
+  <Window.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Foreground" Value="#FAF9F5"/><Setter Property="Background" Value="#3D3D3A"/><Setter Property="Padding" Value="16,8"/>
+      <Setter Property="Cursor" Value="Hand"/><Setter Property="Focusable" Value="False"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+        <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Opacity" Value="0.85"/></Trigger></ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+  </Window.Resources>
+  <Border Background="#262624" BorderBrush="#D97757" BorderThickness="1" CornerRadius="14" Padding="20,16">
+    <StackPanel>
+      <DockPanel>
+        <TextBlock x:Name="Hora" DockPanel.Dock="Right" Foreground="#B0AEA5" FontSize="12" VerticalAlignment="Center"/>
+        <TextBlock x:Name="Titulo" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Margin="0,0,12,0"/>
+      </DockPanel>
+      <TextBlock x:Name="Codigo" FontFamily="Consolas" FontSize="38" Foreground="#D97757" Margin="0,8,0,2"/>
+      <TextBlock x:Name="Estado" Foreground="#B0AEA5" FontSize="12"/>
+      <TextBlock x:Name="Mensagem" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="76" Margin="0,10,0,14"/>
+      <StackPanel Orientation="Horizontal">
+        <Button x:Name="BotaoCopiar" Content="Copiar" Background="#C6613F" Margin="0,0,8,0" Click="AoCopiar"/>
+        <Button Content="Fechar" Click="AoFechar"/>
+      </StackPanel>
+    </StackPanel>
+  </Border>
+</Window>
